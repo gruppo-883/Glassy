@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLASSY - Guida al Vetro & Agenda 2030 (Obiettivo 12)</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0f2f1 0%, #e8f5e9 50%, #fff8e1 100%);
+      --card-bg: #ffffff;
+      --primary: #00796b;
+      --primary-dark: #004d40;
+      --glass-green: #2e7d32;
+      --agenda-gold: #bf8b2e;
+      --agenda-gold-dark: #8d6319;
+      --accent: #26a69a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0 28px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav-btn {
+      background: var(--card-bg);
+      border: 2px solid #e2e8f0;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0, 121, 107, 0.35);
+    }
+
+    .nav-btn[data-tab="agenda"].active {
+      background: var(--agenda-gold);
+      border-color: var(--agenda-gold);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(191, 139, 46, 0.38);
+    }
+
+    .nav-btn[data-tab="quiz"].active {
+      background: var(--glass-green);
+      border-color: var(--glass-green);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(46, 125, 50, 0.35);
+    }
+
+    /* Area Mascotte GLASSY */
+    .glassy-stage {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+      border: 3px solid #b2dfdb;
+      position: relative;
+      z-index: 5;
+    }
+
+    @media (max-width: 680px) {
+      .glassy-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .glassy-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .glassy-svg {
+      width: 170px;
+      height: 195px;
+      animation: float 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .glassy-arm-wave {
+      transform-origin: 146px 118px;
+      animation: wave 2s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-12deg); }
+    }
+
+    .glassy-badge {
+      margin-top: 8px;
+      background: #e0f2f1;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+    }
+
+    /* Fumetto di GLASSY */
+    .speech-bubble {
+      position: relative;
+      background: #e0f2f1;
+      border: 2px solid #80cbc4;
+      border-radius: 20px;
+      padding: 20px 24px;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 40%;
+      border-width: 10px 14px 10px 0;
+      border-style: solid;
+      border-color: transparent #80cbc4 transparent transparent;
+      pointer-events: none;
+    }
+
+    @media (max-width: 680px) {
+      .speech-bubble::before {
+        display: none;
+      }
+    }
+
+    .speech-text {
+      font-size: 1.08rem;
+      color: #0f172a;
+      min-height: 68px;
+    }
+
+    .speech-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-small:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-small.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-small.secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Sezioni Contenuto */
+    .section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      margin-bottom: 14px;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+    }
+
+    .card.agenda-card h2 {
+      color: var(--agenda-gold-dark);
+    }
+
+    /* Griglia Vetro e Codici */
+    .codes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .code-box {
+      background: #f4fbfa;
+      border: 2px solid #b2dfdb;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .code-box:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      background: #e0f2f1;
+    }
+
+    .code-num {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .code-abbr {
+      font-weight: 800;
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .code-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Agenda 2030 Obiettivo 12 */
+    .sdg12-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--agenda-gold);
+      color: #fff;
+      padding: 20px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+
+    .sdg12-number {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+
+    .targets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .target-card {
+      border: none;
+      border-left: 5px solid var(--agenda-gold);
+      background: #fffbeb;
+      padding: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .target-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(191, 139, 46, 0.22);
+    }
+
+    .target-card h3 {
+      color: var(--agenda-gold-dark);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .target-card p {
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    /* Quiz */
+    .quiz-progress {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #e0f2f1;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .diploma {
+      text-align: center;
+      border: 4px dashed var(--agenda-gold);
+      background: #fffbeb;
+      padding: 28px;
+      border-radius: 20px;
+    }
+
+    .diploma h3 {
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🫙 Impara con GLASSY</h1>
+      <p>Scopri il mondo del vetro riciclabile, fai il quiz ed esplora l'Obiettivo 12 dell'Agenda 2030</p>
+    </header>
+
+    <nav>
+      <button type="button" class="nav-btn active" data-tab="vetro">🫙 Cos'è il Vetro</button>
+      <button type="button" class="nav-btn" data-tab="agenda">♻️ Agenda 2030 - Punto 12</button>
+      <button type="button" class="nav-btn" data-tab="quiz">🎯 Quiz con GLASSY</button>
+    </nav>
+
+    <!-- Personaggio GLASSY -->
+    <section class="glassy-stage">
+      <div class="glassy-avatar" id="glassy-avatar" title="Cliccami per una curiosità sul vetro!">
+        <svg class="glassy-svg" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tappo metallico / sughero -->
+          <rect x="80" y="14" width="40" height="16" rx="4" fill="#8d6e63" />
+          <rect x="76" y="28" width="48" height="7" rx="3" fill="#00796b" />
+          <!-- Collo bottiglia in vetro -->
+          <path d="M82 35 L118 35 L136 66 L64 66 Z" fill="#b2ebf2" fill-opacity="0.75" stroke="#00796b" stroke-width="4" />
+          <!-- Corpo bottiglia in vetro -->
+          <rect x="54" y="64" width="92" height="128" rx="22" fill="#e0f7fa" fill-opacity="0.75" stroke="#00796b" stroke-width="4" />
+          <!-- Riflessi brillanti del vetro -->
+          <line x1="68" y1="78" x2="68" y2="174" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+          <line x1="80" y1="78" x2="80" y2="112" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+          <!-- Occhi -->
+          <circle cx="88" cy="96" r="7" fill="#0f172a" />
+          <circle cx="90" cy="94" r="2.2" fill="#ffffff" />
+          <circle cx="118" cy="96" r="7" fill="#0f172a" />
+          <circle cx="120" cy="94" r="2.2" fill="#ffffff" />
+          <!-- Guance -->
+          <ellipse cx="77" cy="108" rx="6" ry="3.5" fill="#80cbc4" opacity="0.85" />
+          <ellipse cx="129" cy="108" rx="6" ry="3.5" fill="#80cbc4" opacity="0.85" />
+          <!-- Bocca dinamica -->
+          <path id="glassy-mouth" d="M90 116 Q103 130 116 116" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+          <!-- Braccio sinistro -->
+          <path d="M54 118 Q30 132 38 152" fill="none" stroke="#00796b" stroke-width="6" stroke-linecap="round" />
+          <!-- Braccio destro che saluta -->
+          <g class="glassy-arm-wave">
+            <path d="M146 118 Q174 96 170 74" fill="none" stroke="#00796b" stroke-width="6" stroke-linecap="round" />
+            <circle cx="170" cy="72" r="6" fill="#26a69a" />
+          </g>
+          <!-- Piedini -->
+          <path d="M82 192 L82 212 L70 212" fill="none" stroke="#004d40" stroke-width="6" stroke-linecap="round" />
+          <path d="M118 192 L118 212 L130 212" fill="none" stroke="#004d40" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <span class="glassy-badge">GLASSY</span>
+      </div>
+
+      <div class="speech-bubble">
+        <div class="speech-text" id="speech-text"></div>
+        <div class="speech-controls" id="speech-controls">
+          <button type="button" class="btn-small secondary" id="btn-prev">⬅️ Indietro</button>
+          <button type="button" class="btn-small" id="btn-next">Avanti ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 1: COS'È IL VETRO -->
+    <section id="sec-vetro" class="section active">
+      <div class="card">
+        <h2>🫙 Cos'è il vetro e perché si ricicla all'infinito</h2>
+        <p>Il <strong>vetro</strong> si ottiene fondendo ad alte temperature (circa <strong>1.500 °C</strong>) materie prime naturali come sabbia silicea, carbonato di sodio e calcare. La sua qualità straordinaria è che può essere riciclato al <strong>100% e all'infinito</strong> senza perdere purezza né proprietà!</p>
+        <p style="margin-top:10px; color: var(--muted);">👇 Clicca su un codice o una scheda qui sotto per far spiegare a <strong>GLASSY</strong> tipi di vetro e regole di raccolta:</p>
+
+        <div class="codes-grid">
+          <button type="button" class="code-box" data-code="GL70">
+            <span class="code-num">GL 70</span>
+            <span class="code-abbr">Vetro incolore</span>
+            <span class="code-desc">Vasetti e bottiglie trasparenti</span>
+          </button>
+          <button type="button" class="code-box" data-code="GL71">
+            <span class="code-num">GL 71</span>
+            <span class="code-abbr">Vetro verde</span>
+            <span class="code-desc">Bottiglie di vino e bevande</span>
+          </button>
+          <button type="button" class="code-box" data-code="GL72">
+            <span class="code-num">GL 72</span>
+            <span class="code-abbr">Vetro marrone</span>
+            <span class="code-desc">Bottiglie birra e farmaci</span>
+          </button>
+          <button type="button" class="code-box" data-code="ROTTAME">
+            <span class="code-num">RIFIUTO</span>
+            <span class="code-abbr">Rottame di vetro</span>
+            <span class="code-desc">Fusione e nuova vita</span>
+          </button>
+          <button type="button" class="code-box" data-code="NO">
+            <span class="code-num">ATTENZIONE</span>
+            <span class="code-abbr">Cosa evitare</span>
+            <span class="code-desc">Ceramica, cristallo, specchi</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: AGENDA 2030 PUNTO 12 -->
+    <section id="sec-agenda" class="section">
+      <div class="card agenda-card">
+        <div class="sdg12-header">
+          <div class="sdg12-number">12</div>
+          <div>
+            <h2 style="color:#fff; margin:0;">Consumo e produzione responsabili (Agenda 2030)</h2>
+            <p style="opacity:0.95; font-size:0.95rem;">Garantire modelli sostenibili di produzione e di consumo.</p>
+          </div>
+        </div>
+
+        <p style="margin-bottom:16px;">Perché <strong>GLASSY</strong> ti parla dell'<strong>Obiettivo 12</strong> dell'Agenda 2030 ONU? Perché il vetro riciclato abbassa la temperatura di fusione nei forni, riduce l'estrazione di nuove materie prime e trasforma l'economia da lineare a circolare: <em>consumare e produrre in modo responsabile</em> significa far durare di più le risorse! Clicca su un traguardo:</p>
+
+        <div class="targets-grid">
+          <button type="button" class="target-card" data-sdg="12.2">
+            <h3>Traguardo 12.2 — Uso sostenibile delle risorse</h3>
+            <p>Raggiungere la gestione sostenibile e l'uso efficiente delle risorse naturali entro il 2030.</p>
+          </button>
+          <button type="button" class="target-card" data-sdg="12.4">
+            <h3>Traguardo 12.4 — Gestione sicura dei rifiuti</h3>
+            <p>Gestire in modo ecologicamente razionale i rifiuti lungo tutto il loro ciclo di vita per ridurre l'impatto ambientale.</p>
+          </button>
+          <button type="button" class="target-card" data-sdg="12.5">
+            <h3>Traguardo 12.5 — Riduzione, riciclo e riuso</h3>
+            <p>Ridurre in modo sostanziale la produzione di rifiuti attraverso prevenzione, riduzione, riciclo e riutilizzo.</p>
+          </button>
+          <button type="button" class="target-card" data-sdg="12.8">
+            <h3>Traguardo 12.8 — Consapevolezza ambientale</h3>
+            <p>Assicurare che le persone ovunque abbiano informazioni e consapevolezza per uno sviluppo sostenibile.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: QUIZ -->
+    <section id="sec-quiz" class="section">
+      <div class="card">
+        <h2>🎯 Sfida il Quiz di GLASSY</h2>
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quiz-bar"></div>
+        </div>
+        <div id="quiz-area"></div>
+      </div>
+    </section>
+
+    <footer>
+      Progetto educativo su Vetro & Agenda 2030 (Obiettivo 12) • Pronto per GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const dialogues = {
+      vetro: [
+        "Ciao! Sono GLASSY! Sono fatto di vetro e ho un superpotere: posso essere riciclato all'infinito senza mai perdere la mia qualità!",
+        "Il vetro nasce da sabbia silicea, calcare e carbonato di sodio fusi ad altissima temperatura. Usare rottame di vetro riciclato fa risparmiare energia e materie prime vergini!",
+        "Ricorda: bottiglie e vasetti vanno svuotati, mentre ceramica, porcellana, cristallo e lampadine non vanno messi nel normale bidone del vetro!"
+      ],
+      agenda: [
+        "Eccoci al Punto 12 dell'Agenda 2030: Consumo e Produzione Responsabili! È l'obiettivo che ci invita a produrre meglio e sprecare di meno.",
+        "Il Traguardo 12.5 chiede proprio di ridurre i rifiuti attraverso prevenzione, riduzione, riciclo e riutilizzo: il vetro è un esempio perfetto di economia circolare!",
+        "Quando scegliamo contenitori riutilizzabili o ricicliamo il vetro correttamente, aiutiamo le aziende a produrre in modo più sostenibile e riduciamo l'impatto sulle risorse naturali."
+      ],
+      quiz: [
+        "Benvenuto nel mio Quiz! Ho preparato 6 domande sul vetro, sul riciclo e sull'Obiettivo 12 dell'Agenda 2030. Sei pronto?"
+      ]
+    };
+
+    const codeDetails = {
+      GL70: "Codice GL 70 (Vetro incolore): identifica bottiglie e vasetti trasparenti (come quelli per conserve o bevande). È un vetro molto puro e prezioso per il riciclo.",
+      GL71: "Codice GL 71 (Vetro verde): è il classico vetro delle bottiglie di vino e di molte acque minerali. Il colore verde deriva da tracce di ossidi di ferro e altri minerali.",
+      GL72: "Codice GL 72 (Vetro marrone / ambrato): protegge bene dalla luce, per questo si usa per birra, olio o alcuni prodotti farmaceutici.",
+      ROTTAME: "Rottame di vetro: il vetro raccolto in modo differenziato viene pulito, frantumato e fuso insieme alle materie prime per creare nuovi contenitori.",
+      NO: "Attenzione: ceramica, piatti rotti, pirofile in vetro temperato/cristallo, specchi e lampadine hanno composizioni diverse e possono rovinare il ciclo di fusione del vetro da imballaggio."
+    };
+
+    const sdgDetails = {
+      "12.2": "Traguardo 12.2: significa usare con intelligenza le risorse naturali come sabbia, acqua ed energia, evitando sprechi inutili.",
+      "12.4": "Traguardo 12.4: riguarda la gestione sicura e responsabile dei materiali e dei rifiuti lungo tutto il loro ciclo di vita.",
+      "12.5": "Traguardo 12.5: punta a ridurre i rifiuti attraverso prevenzione, riduzione, riciclo e riutilizzo — pilastri fondamentali per chi fa la raccolta differenziata!",
+      "12.8": "Traguardo 12.8: promuove informazione ed educazione per aiutare tutti a fare scelte quotidiane più sostenibili."
+    };
+
+    const randomFacts = [
+      "Lo sapevi? Riciclare una bottiglia di vetro fa risparmiare l'energia necessaria a tenere accesa una lampadina a basso consumo per diverse ore!",
+      "Curiosità: a differenza di altri materiali che si degradano a ogni riciclo, il vetro può essere rifuso più e più volte mantenendo le sue proprietà.",
+      "L'Obiettivo 12 dell'Agenda 2030 riguarda consumo e produzione responsabili: fare di più e meglio con meno risorse!"
+    ];
+
+    const quizQuestions = [
+      {
+        q: "1. Qual è una delle caratteristiche principali del vetro rispetto al riciclo?",
+        options: ["Può essere riciclato all'infinito senza perdere qualità", "Si può riciclare una sola volta", "È un materiale organico compostabile"],
+        correct: 0,
+        feedback: "Esatto! Il vetro può essere riciclato all'infinito mantenendo le proprie caratteristiche."
+      },
+      {
+        q: "2. Qual è il tema dell'Obiettivo 12 dell'Agenda 2030?",
+        options: ["Consumo e produzione responsabili", "Esplorazione dei fondali abissali", "Costruzione di aeroporti"],
+        correct: 0,
+        feedback: "Perfetto! L'Obiettivo 12 promuove modelli sostenibili di consumo e produzione."
+      },
+      {
+        q: "3. Quale di questi oggetti NON va gettato nel normale bidone del vetro?",
+        options: ["Una bottiglia di vetro vuota", "Un piatto in ceramica o porcellana rotto", "Un vasetto di vetro per marmellata"],
+        correct: 1,
+        feedback: "Bravissimo! Ceramica e porcellana vanno tenute fuori dalla raccolta del vetro da imballaggio."
+      },
+      {
+        q: "4. Quale traguardo dell'Obiettivo 12 riguarda riduzione, riciclo e riutilizzo dei rifiuti?",
+        options: ["Traguardo 12.5", "Traguardo 5.1", "Traguardo 8.9"],
+        correct: 0,
+        feedback: "Ottimo! Il Traguardo 12.5 promuove la riduzione dei rifiuti tramite prevenzione, riduzione, riciclo e riutilizzo."
+      },
+      {
+        q: "5. Cosa indica il codice GL 71 su un contenitore in vetro?",
+        options: ["Vetro verde", "Alluminio alimentare", "Carta da giornale"],
+        correct: 0,
+        feedback: "Corretto! GL 71 indica il vetro verde."
+      },
+      {
+        q: "6. Qual è uno dei vantaggi dell'uso di vetro riciclato nella produzione?",
+        options: ["Risparmio di materie prime vergini ed energia", "Aumento dello spreco di risorse", "Impossibilità di creare nuovi contenitori"],
+        correct: 0,
+        feedback: "Grande! Il riciclo del vetro riduce il fabbisogno di materie prime nuove e aiuta a risparmiare energia."
+      }
+    ];
+
+    let currentTab = "vetro";
+    let dialogueIndex = 0;
+    let typingTimer = null;
+    let currentQuestion = 0;
+    let score = 0;
+
+    function setMood(mood) {
+      const mouth = document.getElementById("glassy-mouth");
+      if (!mouth) return;
+      if (mood === "happy") {
+        mouth.setAttribute("d", "M88 114 Q103 134 118 114 Z");
+      } else if (mood === "surprised") {
+        mouth.setAttribute("d", "M98 118 A5 5 0 1 0 108 118 A5 5 0 1 0 98 118");
+      } else {
+        mouth.setAttribute("d", "M90 116 Q103 130 116 116");
+      }
+    }
+
+    function speak(text, mood = "normal") {
+      clearInterval(typingTimer);
+      setMood(mood);
+      const box = document.getElementById("speech-text");
+      if (!box) return;
+      box.textContent = "";
+      let i = 0;
+      typingTimer = setInterval(() => {
+        box.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(typingTimer);
+        }
+      }, 15);
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      dialogueIndex = 0;
+
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      const targetSection = document.getElementById("sec-" + tab);
+      if (targetSection) targetSection.classList.add("active");
+
+      const controls = document.getElementById("speech-controls");
+      if (controls) {
+        controls.style.display = tab === "quiz" ? "none" : "flex";
+      }
+
+      speak(dialogues[tab][0], "happy");
+
+      if (tab === "quiz") {
+        startQuiz();
+      }
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const area = document.getElementById("quiz-area");
+      const bar = document.getElementById("quiz-bar");
+      if (!area || !bar) return;
+
+      bar.style.width = ((currentQuestion / quizQuestions.length) * 100) + "%";
+
+      if (currentQuestion >= quizQuestions.length) {
+        bar.style.width = "100%";
+        const msg = score >= 5
+          ? `Fantastico! Hai totalizzato ${score} su ${quizQuestions.length}! Sei un vero campione del vetro e del consumo responsabile!`
+          : `Hai totalizzato ${score} su ${quizQuestions.length}! Rileggi le mie schede e riprova per migliorare il punteggio!`;
+        speak(msg, "happy");
+
+        area.innerHTML = `
+          <div class="diploma">
+            <h3>🏆 Diploma di Eco-Esploratore del Vetro</h3>
+            <p>Rilasciato ufficialmente da <strong>GLASSY</strong></p>
+            <p style="font-size:1.2rem; margin:14px 0;">Punteggio finale: <strong>${score} / ${quizQuestions.length}</strong></p>
+            <button type="button" class="btn-small" id="btn-restart-quiz">🔄 Gioca di nuovo</button>
+          </div>
+        `;
+
+        document.getElementById("btn-restart-quiz").addEventListener("click", startQuiz);
+        return;
+      }
+
+      const item = quizQuestions[currentQuestion];
+      area.innerHTML = `
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button type="button" class="option-btn" data-index="${idx}">${opt}</button>
+          `).join("")}
+        </div>
+        <div id="next-q-wrap" style="margin-top:18px; text-align:right; display:none;">
+          <button type="button" class="btn-small" id="btn-next-q">Prossima domanda ➡️</button>
+        </div>
+      `;
+
+      area.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = Number(btn.getAttribute("data-index"));
+          const allBtns = area.querySelectorAll(".option-btn");
+          allBtns.forEach((b) => { b.disabled = true; });
+
+          if (selected === item.correct) {
+            btn.classList.add("correct");
+            score++;
+            speak("🎉 " + item.feedback, "happy");
+          } else {
+            btn.classList.add("wrong");
+            allBtns[item.correct].classList.add("correct");
+            speak("Ops! Non proprio. " + item.feedback, "surprised");
+          }
+
+          document.getElementById("next-q-wrap").style.display = "block";
+        });
+      });
+
+      document.getElementById("btn-next-q").addEventListener("click", () => {
+        currentQuestion++;
+        renderQuestion();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-tab"), btn);
+        });
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        const list = dialogues[currentTab];
+        if (dialogueIndex < list.length - 1) {
+          dialogueIndex++;
+          speak(list[dialogueIndex]);
+        } else {
+          speak("Hai letto tutti i miei consigli di questa sezione! Esplora le schede qui sotto o passa al Quiz!", "happy");
+        }
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        const list = dialogues[currentTab];
+        if (dialogueIndex > 0) {
+          dialogueIndex--;
+          speak(list[dialogueIndex]);
+        }
+      });
+
+      document.getElementById("glassy-avatar").addEventListener("click", () => {
+        const fact = randomFacts[Math.floor(Math.random() * randomFacts.length)];
+        speak(fact, "surprised");
+      });
+
+      document.querySelectorAll(".code-box").forEach((box) => {
+        box.addEventListener("click", () => {
+          const code = box.getAttribute("data-code");
+          if (codeDetails[code]) speak(codeDetails[code], "happy");
+        });
+      });
+
+      document.querySelectorAll(".target-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const sdg = card.getAttribute("data-sdg");
+          if (sdgDetails[sdg]) speak(sdgDetails[sdg], "happy");
+        });
+      });
+
+      speak(dialogues.vetro[0], "happy");
+    });
+  </script>
+</body>
+</html>
